@@ -1,0 +1,18 @@
+models:
+  - name: teacher_qwen36
+    adapter: openai_chat
+    base_url: http://127.0.0.1:8000/v1
+    api_key: EMPTY
+    model: teacher
+
+  - name: student_qwen35_base
+    adapter: openai_chat
+    base_url: http://127.0.0.1:8001/v1
+    api_key: EMPTY
+    model: student-base
+
+  - name: student_qwen35_finetuned
+    adapter: openai_chat
+    base_url: http://127.0.0.1:8002/v1
+    api_key: EMPTY
+    model: student-finetuned

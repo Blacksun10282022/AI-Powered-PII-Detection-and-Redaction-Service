@@ -1,0 +1,92 @@
+# Curated source repository: keep runtime code and selected synthetic data.
+
+# Python environments and generated files
+.venv/
+venv/
+venvs/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Local secrets / workstation settings
+.env
+.env.*
+!.env.example
+*.local.yaml
+*.local.*.yaml
+*.local.yml
+*.local.*.yml
+*.pem
+*.key
+.vscode/
+.idea/
+
+# Models, vendor checkout and caches
+/models/
+/LlamaFactory/
+/saves/
+/exports/
+/offload/
+/outputs/
+.cache/
+.paddlex/
+/model_artifacts_to_download/
+/ocr_artifacts_to_download/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+
+# Selected synthetic datasets. Owner confirmed all datasets are synthetic.
+# Keep canonical source and final train/eval files; omit backups/intermediates.
+/data/*
+!/data/README.md
+!/data/train/
+/data/train/*
+!/data/train/usyd_pii_extraction_sft.jsonl
+!/data/subsets/
+/data/subsets/*
+!/data/subsets/subset_1000.jsonl
+!/data/auto_labeled/
+/data/auto_labeled/*
+!/data/auto_labeled/subset_1000_teacher_v9.jsonl
+!/data/evaluation/
+/data/evaluation/*
+!/data/evaluation/holdout_2000.jsonl
+!/data/evaluation/manifest.json
+!/data/evaluation/examples_files.jsonl
+
+# Optional full benchmark pack: explicitly allow these when included.
+# !/data/evaluation/holdout_full.jsonl
+# !/data/evaluation/robustness_files.jsonl
+/robustness/
+
+# Generated predictions and operational logs (curate separately)
+/logs/
+/reports/
+*_predictions.jsonl
+*.log
+
+# Keep the synthetic document examples and their README.
+# Synthetic data confirmation does not clear infrastructure credentials/logs.
+
+# Archives / local backups
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.bak
+*.backup
+.DS_Store
+Thumbs.db
+
+# Local training-tool dataset registration
+/training/dataset_info.json

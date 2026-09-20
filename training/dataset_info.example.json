@@ -1,0 +1,10 @@
+{
+  "subset_1000_teacher_v9": {
+    "file_name": "../data/auto_labeled/subset_1000_teacher_v9.jsonl",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "gold_output"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "data/train/usyd_pii_extraction_sft.jsonl",
+  "excluded": "data/subsets/subset_1000.jsonl",
+  "seed": 42,
+  "sample_size": 2000,
+  "excluded_rows": 1000,
+  "holdout_2000_rows": 2000,
+  "holdout_full_rows": 14000,
+  "identity_method": "uid if present, otherwise sha256(instruction,input,output)"
+}

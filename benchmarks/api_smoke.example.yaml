@@ -1,0 +1,7 @@
+# Uses the running API. With the default backend this tests the rule-based
+# pipeline only; it does not reproduce the historical language-model results.
+models:
+  - name: local_api_smoke
+    adapter: redaction_api
+    base_url: http://127.0.0.1:8080
+    mode: block

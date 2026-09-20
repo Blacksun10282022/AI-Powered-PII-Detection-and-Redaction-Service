@@ -1,0 +1,61 @@
+{
+  "version": "v1",
+  "labels": {
+    "first_name": {
+      "risk": "standard",
+      "description": "Human given name"
+    },
+    "last_name": {
+      "risk": "standard",
+      "description": "Human family name"
+    },
+    "student_id": {
+      "risk": "high",
+      "description": "University student or staff identifier"
+    },
+    "email": {
+      "risk": "high",
+      "description": "Email address"
+    },
+    "phone_number": {
+      "risk": "high",
+      "description": "Phone number"
+    },
+    "street_address": {
+      "risk": "high",
+      "description": "Street or residential address"
+    },
+    "date_of_birth": {
+      "risk": "highly_protected",
+      "description": "Date of birth"
+    },
+    "date": {
+      "risk": "standard",
+      "description": "Explicit calendar date"
+    },
+    "au_tfn": {
+      "risk": "highly_protected",
+      "description": "Australian tax file number"
+    },
+    "au_medicare": {
+      "risk": "highly_protected",
+      "description": "Australian Medicare number"
+    },
+    "au_passport": {
+      "risk": "highly_protected",
+      "description": "Australian or international passport number"
+    },
+    "au_driver_licence": {
+      "risk": "highly_protected",
+      "description": "Australian driver licence number"
+    },
+    "au_bank_bsb": {
+      "risk": "highly_protected",
+      "description": "Australian BSB"
+    },
+    "au_bank_account": {
+      "risk": "highly_protected",
+      "description": "Australian bank account number"
+    }
+  }
+}

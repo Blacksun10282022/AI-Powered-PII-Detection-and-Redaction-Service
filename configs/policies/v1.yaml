@@ -1,0 +1,36 @@
+version: v1
+default_mask_char: "*"
+mode_defaults:
+  block:
+    default_threshold: 0.85
+    action: redact
+  review:
+    default_threshold: 0.50
+    action: review
+label_thresholds:
+  block:
+    first_name: 0.90
+    last_name: 0.90
+    date: 0.90
+    email: 0.80
+    phone_number: 0.80
+    student_id: 0.80
+    au_tfn: 0.80
+    au_medicare: 0.80
+    au_passport: 0.80
+    au_driver_licence: 0.80
+    au_bank_bsb: 0.80
+    au_bank_account: 0.80
+  review:
+    first_name: 0.55
+    last_name: 0.55
+    date: 0.55
+    email: 0.50
+    phone_number: 0.50
+    student_id: 0.50
+    au_tfn: 0.50
+    au_medicare: 0.50
+    au_passport: 0.50
+    au_driver_licence: 0.50
+    au_bank_bsb: 0.50
+    au_bank_account: 0.50

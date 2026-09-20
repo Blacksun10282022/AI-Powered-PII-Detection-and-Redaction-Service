@@ -1,0 +1,5 @@
+# Install requirements.txt first. This optional profile is for CPU OCR.
+# For GPU use, install the matching paddlepaddle-gpu build instead of paddlepaddle.
+# See docs/document_ingestion.md for the upstream platform installation guide.
+paddlepaddle>=3.0,<4.0
+paddleocr[doc-parser]>=3.5,<4.0

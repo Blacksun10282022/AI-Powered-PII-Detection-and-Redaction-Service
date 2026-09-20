@@ -1,0 +1,11 @@
+# Only runtime source and configuration belong in the image build context.
+**
+!Dockerfile
+!requirements.txt
+!requirements-ocr.txt
+!backend/
+!backend/**
+!configs/
+!configs/**
+**/__pycache__/
+**/*.pyc
