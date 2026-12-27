@@ -1,6 +1,10 @@
 # AI-Powered PII Detection and Redaction Service
 
-A FastAPI service that detects personally identifiable information in text and documents, applies versioned policies, and returns structured spans with masked text. It connects document ingestion, language-model inference, deterministic redaction, and evaluation in one inspectable pipeline.
+This FastAPI service detects personally identifiable information (PII) in text and documents. It applies versioned policies and returns masked text alongside the original matches and their character offsets.
+
+![The demo masks a synthetic student ID and email. Rules or a language model detect spans, then policy checks determine which characters to mask. The API returns masked text and spans as JSON.](docs/redaction.svg)
+
+[Run this example](#run-the-local-demo) · [API contract](docs/api.md) · [Request flow](docs/architecture.md#request-flow) · [Historical evaluation](#historical-evaluation)
 
 **Python · FastAPI · Qwen / OpenAI-compatible inference · PaddleOCR · LoRA · Docker · GitHub Actions**
 
@@ -14,17 +18,6 @@ This is a curated portfolio edition of the CS45-2 team capstone project. It incl
 - Versioned entity taxonomies, `block` / `review` thresholds, span recovery, overlap handling, and deterministic masking.
 - Exact-span metrics, high-risk entity metrics, error costs, latency, and throughput.
 - Synthetic source data, a fixed training exclusion set, a text holdout, and 12 multi-format examples.
-
-```mermaid
-flowchart LR
-    A[Text or document] --> B[Text / DOCX / PDF parser]
-    A --> C[Optional OCR worker]
-    B --> D[Model client]
-    C --> D
-    D --> E[Span recovery and policy thresholds]
-    E --> F[Overlap handling and masking]
-    F --> G[JSON: masked text and entity spans]
-```
 
 ## Run the local demo
 
