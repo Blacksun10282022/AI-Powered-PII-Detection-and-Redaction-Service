@@ -1,10 +1,10 @@
 # AI-Powered PII Detection and Redaction Service
 
-This FastAPI service detects personally identifiable information (PII) in text and documents. It applies versioned policies and returns masked text alongside the original matches and their character offsets.
+Detect personally identifiable information (PII) in text, DOCX, PDFs and images. This FastAPI service extracts text, locates sensitive spans and applies a versioned masking policy. It returns **masked text and the original matches** in JSON. Uploaded files stay unchanged.
 
-![The synthetic student ID and email both meet their block thresholds. Each matched character becomes an asterisk. The JSON response remains sensitive because the spans contain the original values.](docs/redaction.svg)
+![Text and files feed one PII detector. Both policy modes mask selected text. JSON still contains the original matches and extracted file text. Model training and evaluation run separately.](docs/overview.svg)
 
-[Run this example](#run-the-local-demo) · [API contract](docs/api.md) · [Request flow](docs/architecture.md#request-flow) · [Historical evaluation](#historical-evaluation)
+[Try the local demo](#run-the-local-demo) · [API contract](docs/api.md) · [Request flow](docs/architecture.md#request-flow) · [Historical evaluation](#historical-evaluation)
 
 **Python · FastAPI · Qwen / OpenAI-compatible inference · PaddleOCR · LoRA · Docker · GitHub Actions**
 
@@ -42,6 +42,8 @@ cp .env.example .env
 python -m uvicorn backend.main:app --env-file .env --host 127.0.0.1 --port 8080
 ```
 
+![The synthetic student ID and email both meet their block thresholds. Each matched character becomes an asterisk. The JSON response remains sensitive because the spans contain the original values.](docs/redaction.svg)
+
 Open [Swagger UI](http://127.0.0.1:8080/docs) and try `POST /v1/redact`:
 
 ```json
@@ -60,6 +62,17 @@ Student ID: *********. Email: ****************.
 The response also includes entity labels, text, offsets, confidence values, and the active taxonomy, policy, and model versions. All bundled sample data is synthetic.
 
 For a document, send its raw bytes to `POST /v1/redact-file` with `X-Filename` and `Content-Type` headers. The [file demo CLI](scripts/demo_redact_file_cli.py) drives the included examples. See the [API contract](docs/api.md).
+
+### How the policy changes the result
+
+With the same local detector, a date stays visible in `block` mode and gets masked in `review` mode. Each [v1 policy](configs/policies/v1.yaml) sets a threshold per label. A match qualifies for masking when its score reaches that threshold.
+
+| Match from the demo rules | Score | `block` | `review` |
+| --- | ---: | --- | --- |
+| Date | 0.85 | Keep text (threshold 0.90) | Mask and flag for review (0.55) |
+| Email | 0.99 | Mask (0.80) | Mask and flag for review (0.50) |
+
+**Handle the full response as sensitive.** The file endpoint includes the extracted source in `document.text` and the original matches in `redaction.spans[].text`. The text endpoint includes matches in `spans[].text`. A `review` action flags a masked span for downstream processing.
 
 ## Use a language model or OCR
 
