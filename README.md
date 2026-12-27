@@ -2,7 +2,7 @@
 
 This FastAPI service detects personally identifiable information (PII) in text and documents. It applies versioned policies and returns masked text alongside the original matches and their character offsets.
 
-![The demo masks a synthetic student ID and email. Rules or a language model detect spans, then policy checks determine which characters to mask. The API returns masked text and spans as JSON.](docs/redaction.svg)
+![The synthetic student ID and email both meet their block thresholds. Each matched character becomes an asterisk. The JSON response remains sensitive because the spans contain the original values.](docs/redaction.svg)
 
 [Run this example](#run-the-local-demo) · [API contract](docs/api.md) · [Request flow](docs/architecture.md#request-flow) · [Historical evaluation](#historical-evaluation)
 
